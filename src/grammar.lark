@@ -1,0 +1,35 @@
+start: statement*
+
+?statement: definition
+          | value
+
+definition: _DEF NAME _ASSIGN value
+
+?value: NUMBER            -> number
+      | dictionary
+      | constant
+
+dictionary: _LBRACE entry* _RBRACE
+
+entry: NAME _ARROW value _DOT
+
+constant: _CONST_OPEN NAME _CONST_CLOSE
+
+_DEF: "def"
+_ASSIGN: ":="
+_ARROW: "->"
+_DOT: "."
+_LBRACE: "{"
+_RBRACE: "}"
+_CONST_OPEN: ".("
+_CONST_CLOSE: ")."
+
+NAME: /[_a-zA-Z][_a-zA-Z0-9]*/
+NUMBER: /\d+/
+LINE_COMMENT: /\*[^\n]*/
+BLOCK_COMMENT: /\#\[(.|\n)*?\]\#/
+
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
