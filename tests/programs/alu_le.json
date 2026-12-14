@@ -1,0 +1,130 @@
+{
+  "name": "alu_le",
+  "code": [
+    {
+      "op": "load_const",
+      "value": 50,
+      "dest": 20,
+      "comment": "первый операнд пары 1"
+    },
+    {
+      "op": "load_const",
+      "value": 70,
+      "dest": 21,
+      "comment": "второй операнд пары 1"
+    },
+    {
+      "op": "load_const",
+      "value": 90,
+      "dest": 22,
+      "comment": "первый операнд пары 2"
+    },
+    {
+      "op": "load_const",
+      "value": 70,
+      "dest": 23,
+      "comment": "второй операнд пары 2"
+    },
+    {
+      "op": "load_const",
+      "value": 70,
+      "dest": 24,
+      "comment": "первый операнд пары 3"
+    },
+    {
+      "op": "load_const",
+      "value": 70,
+      "dest": 25,
+      "comment": "второй операнд пары 3"
+    },
+    {
+      "op": "load_const",
+      "value": 0,
+      "dest": 26,
+      "comment": "первый операнд пары 4"
+    },
+    {
+      "op": "load_const",
+      "value": 0,
+      "dest": 27,
+      "comment": "второй операнд пары 4"
+    },
+    {
+      "op": "load_const",
+      "value": 255,
+      "dest": 28,
+      "comment": "первый операнд пары 5"
+    },
+    {
+      "op": "load_const",
+      "value": 1,
+      "dest": 29,
+      "comment": "второй операнд пары 5"
+    },
+    {
+      "op": "load_const",
+      "value": 400,
+      "dest": 40,
+      "comment": "адрес результата пары 1"
+    },
+    {
+      "op": "load_const",
+      "value": 401,
+      "dest": 41,
+      "comment": "адрес результата пары 2"
+    },
+    {
+      "op": "load_const",
+      "value": 402,
+      "dest": 42,
+      "comment": "адрес результата пары 3"
+    },
+    {
+      "op": "load_const",
+      "value": 403,
+      "dest": 43,
+      "comment": "адрес результата пары 4"
+    },
+    {
+      "op": "load_const",
+      "value": 404,
+      "dest": 44,
+      "comment": "адрес результата пары 5"
+    },
+    {
+      "op": "binary_le",
+      "left": 20,
+      "right": 21,
+      "result_ptr": 40,
+      "comment": "50 <= 70"
+    },
+    {
+      "op": "binary_le",
+      "left": 22,
+      "right": 23,
+      "result_ptr": 41,
+      "comment": "90 <= 70"
+    },
+    {
+      "op": "binary_le",
+      "left": 24,
+      "right": 25,
+      "result_ptr": 42,
+      "comment": "70 <= 70"
+    },
+    {
+      "op": "binary_le",
+      "left": 26,
+      "right": 27,
+      "result_ptr": 43,
+      "comment": "0 <= 0"
+    },
+    {
+      "op": "binary_le",
+      "left": 28,
+      "right": 29,
+      "result_ptr": 44,
+      "comment": "255 <= 1"
+    }
+  ]
+}

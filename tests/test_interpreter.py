@@ -4,8 +4,8 @@ import unittest
 from src.asmlang import load_source, translate
 from src.assembler import assemble, join_blocks
 from src.errors import BinaryError, MachineError
-from src.interpreter import Interpreter
-from src.isa import decode
+from src.interpreter import HANDLERS, Interpreter
+from src.isa import INSTRUCTIONS, decode
 from src.memory import CodeMemory, DataMemory
 
 PROGRAMS = os.path.join(os.path.dirname(__file__), "programs")
@@ -88,14 +88,14 @@ class ExecutionTest(unittest.TestCase):
             execute(build([{"op": "load_const", "value": 1,
                             "dest": 1000}]), size=16)
 
-    def test_unsupported_command_is_reported(self):
-        code = build([{"op": "binary_le", "right": 1, "result_ptr": 2,
-                       "left": 3}])
-        from src.interpreter import HANDLERS
-        if "binary_le" in HANDLERS:
-            self.skipTest("команда реализована на этапе 4")
+    def test_every_specification_command_is_supported(self):
+        self.assertEqual(sorted(HANDLERS), sorted(INSTRUCTIONS))
+
+    def test_unknown_mnemonic_is_reported(self):
+        memory = DataMemory(16)
+        machine = Interpreter(CodeMemory(b""), memory)
         with self.assertRaises(MachineError):
-            execute(code)
+            machine.execute_entry({"mnemonic": "unknown", "A": 0})
 
 
 class CopyArrayTest(unittest.TestCase):

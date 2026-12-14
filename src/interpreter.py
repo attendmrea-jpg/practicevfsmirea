@@ -1,5 +1,6 @@
 from .errors import MachineError
-from .isa import LOAD_CONST, READ_MEM, WRITE_MEM, decode
+from .isa import (BINARY_LE, LOAD_CONST, READ_MEM, WRITE_MEM,
+                  decode)
 
 
 def run_load_const(memory, entry):
@@ -15,10 +16,18 @@ def run_write_mem(memory, entry):
     memory.write(entry["C"], memory.read(entry["B"]))
 
 
+def run_binary_le(memory, entry):
+    first = memory.read(entry["D"])
+    second = memory.read(entry["B"])
+    target = memory.read(entry["C"])
+    memory.write(target, int(first <= second))
+
+
 HANDLERS = {
     LOAD_CONST: run_load_const,
     READ_MEM: run_read_mem,
     WRITE_MEM: run_write_mem,
+    BINARY_LE: run_binary_le,
 }
 
 
@@ -45,11 +54,11 @@ class Interpreter:
     def run(self):
         while self._counter < len(self._code):
             entry, size = decode(self._code.data, self._counter)
-            self._step(entry)
+            self.execute_entry(entry)
             self._counter += size
         return self._executed
 
-    def _step(self, entry):
+    def execute_entry(self, entry):
         handler = HANDLERS.get(entry["mnemonic"])
         if handler is None:
             raise MachineError("команда \"%s\" не поддерживается"
