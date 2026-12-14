@@ -1,7 +1,5 @@
 from .isa import INSTRUCTIONS, letters_of
 
-BYTES_PER_LINE = 16
-
 
 def format_fields(entry):
     pairs = ["%s=%d" % (letter, entry[letter])
@@ -20,6 +18,12 @@ def format_representation(entries):
 
 def format_bytes(block):
     return ", ".join("0x%02X" % value for value in block)
+
+
+def format_machine_code(entries, blocks):
+    return ["%d. %s: %s" % (number, entry["mnemonic"], format_bytes(block))
+            for number, (entry, block)
+            in enumerate(zip(entries, blocks), start=1)]
 
 
 def describe_layout(mnemonic):

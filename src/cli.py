@@ -3,6 +3,7 @@ import sys
 
 from . import report
 from .asmlang import load_source, translate
+from .assembler import assemble, join_blocks, write_binary
 from .errors import ToolError
 
 PROGRAM = "uvm"
@@ -31,12 +32,22 @@ def add_assemble(commands):
 
 def run_assemble(options):
     entries = translate(load_source(options.source))
+    blocks = assemble(entries)
     if options.test:
-        print("внутреннее представление программы:")
-        for line in report.format_representation(entries):
-            print(line)
+        show_representation(entries, blocks)
+    size = write_binary(options.output, join_blocks(blocks))
     print("команд в программе: %d" % len(entries))
+    print("размер двоичного файла в байтах: %d" % size)
     return 0
+
+
+def show_representation(entries, blocks):
+    print("внутреннее представление программы:")
+    for line in report.format_representation(entries):
+        print(line)
+    print("машинный код программы:")
+    for line in report.format_machine_code(entries, blocks):
+        print(line)
 
 
 def main(argv=None):

@@ -1,3 +1,5 @@
+from .errors import EncodeError
+
 LOAD_CONST = "load_const"
 READ_MEM = "read_mem"
 WRITE_MEM = "write_mem"
@@ -62,3 +64,21 @@ def operand_names(mnemonic):
 
 def letters_of(entry):
     return tuple(letter for letter in LETTERS if letter in entry)
+
+
+def encode(entry):
+    spec = INSTRUCTIONS[entry["mnemonic"]]
+    word = spec["opcode"]
+    for letter, name, start, stop in spec["fields"]:
+        word |= check_field(entry, letter, name, start, stop) << start
+    return bytes((word >> (8 * index)) & 0xFF
+                 for index in range(spec["size"]))
+
+
+def check_field(entry, letter, name, start, stop):
+    value = entry[letter]
+    limit = field_limit(start, stop)
+    if not 0 <= value <= limit:
+        raise EncodeError("поле %s (%s) вне диапазона 0..%d: %d"
+                          % (letter, name, limit, value))
+    return value
