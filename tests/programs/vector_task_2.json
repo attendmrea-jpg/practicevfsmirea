@@ -1,0 +1,174 @@
+{
+  "name": "vector_task_2",
+  "vector": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "number": 227,
+  "code": [
+    {
+      "op": "load_const",
+      "value": 227,
+      "dest": 10,
+      "comment": "число, с которым сравнивается вектор"
+    },
+    {
+      "op": "load_const",
+      "value": 0,
+      "dest": 100,
+      "comment": "элемент вектора 0"
+    },
+    {
+      "op": "load_const",
+      "value": 1,
+      "dest": 101,
+      "comment": "элемент вектора 1"
+    },
+    {
+      "op": "load_const",
+      "value": 2,
+      "dest": 102,
+      "comment": "элемент вектора 2"
+    },
+    {
+      "op": "load_const",
+      "value": 3,
+      "dest": 103,
+      "comment": "элемент вектора 3"
+    },
+    {
+      "op": "load_const",
+      "value": 4,
+      "dest": 104,
+      "comment": "элемент вектора 4"
+    },
+    {
+      "op": "load_const",
+      "value": 5,
+      "dest": 105,
+      "comment": "элемент вектора 5"
+    },
+    {
+      "op": "load_const",
+      "value": 6,
+      "dest": 106,
+      "comment": "элемент вектора 6"
+    },
+    {
+      "op": "load_const",
+      "value": 7,
+      "dest": 107,
+      "comment": "элемент вектора 7"
+    },
+    {
+      "op": "load_const",
+      "value": 100,
+      "dest": 20,
+      "comment": "адрес результата для элемента 0"
+    },
+    {
+      "op": "load_const",
+      "value": 101,
+      "dest": 21,
+      "comment": "адрес результата для элемента 1"
+    },
+    {
+      "op": "load_const",
+      "value": 102,
+      "dest": 22,
+      "comment": "адрес результата для элемента 2"
+    },
+    {
+      "op": "load_const",
+      "value": 103,
+      "dest": 23,
+      "comment": "адрес результата для элемента 3"
+    },
+    {
+      "op": "load_const",
+      "value": 104,
+      "dest": 24,
+      "comment": "адрес результата для элемента 4"
+    },
+    {
+      "op": "load_const",
+      "value": 105,
+      "dest": 25,
+      "comment": "адрес результата для элемента 5"
+    },
+    {
+      "op": "load_const",
+      "value": 106,
+      "dest": 26,
+      "comment": "адрес результата для элемента 6"
+    },
+    {
+      "op": "load_const",
+      "value": 107,
+      "dest": 27,
+      "comment": "адрес результата для элемента 7"
+    },
+    {
+      "op": "binary_le",
+      "left": 100,
+      "right": 10,
+      "result_ptr": 20,
+      "comment": "0 <= 227"
+    },
+    {
+      "op": "binary_le",
+      "left": 101,
+      "right": 10,
+      "result_ptr": 21,
+      "comment": "1 <= 227"
+    },
+    {
+      "op": "binary_le",
+      "left": 102,
+      "right": 10,
+      "result_ptr": 22,
+      "comment": "2 <= 227"
+    },
+    {
+      "op": "binary_le",
+      "left": 103,
+      "right": 10,
+      "result_ptr": 23,
+      "comment": "3 <= 227"
+    },
+    {
+      "op": "binary_le",
+      "left": 104,
+      "right": 10,
+      "result_ptr": 24,
+      "comment": "4 <= 227"
+    },
+    {
+      "op": "binary_le",
+      "left": 105,
+      "right": 10,
+      "result_ptr": 25,
+      "comment": "5 <= 227"
+    },
+    {
+      "op": "binary_le",
+      "left": 106,
+      "right": 10,
+      "result_ptr": 26,
+      "comment": "6 <= 227"
+    },
+    {
+      "op": "binary_le",
+      "left": 107,
+      "right": 10,
+      "result_ptr": 27,
+      "comment": "7 <= 227"
+    }
+  ]
+}
