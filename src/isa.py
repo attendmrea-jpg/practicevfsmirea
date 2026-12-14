@@ -1,4 +1,4 @@
-from .errors import EncodeError
+from .errors import BinaryError, EncodeError
 
 LOAD_CONST = "load_const"
 READ_MEM = "read_mem"
@@ -82,3 +82,27 @@ def check_field(entry, letter, name, start, stop):
         raise EncodeError("поле %s (%s) вне диапазона 0..%d: %d"
                           % (letter, name, limit, value))
     return value
+
+
+def decode(data, offset):
+    mnemonic = read_mnemonic(data, offset)
+    spec = INSTRUCTIONS[mnemonic]
+    block = data[offset:offset + spec["size"]]
+    if len(block) < spec["size"]:
+        raise BinaryError("команда по смещению %d обрывается" % offset)
+    word = int.from_bytes(block, "little")
+    entry = {"mnemonic": mnemonic, "A": spec["opcode"]}
+    for letter, name, start, stop in spec["fields"]:
+        entry[letter] = (word >> start) & field_limit(start, stop)
+    return entry, spec["size"]
+
+
+def read_mnemonic(data, offset):
+    if offset >= len(data):
+        raise BinaryError("смещение %d вне двоичного файла" % offset)
+    opcode = data[offset]
+    mnemonic = OPCODES.get(opcode)
+    if mnemonic is None:
+        raise BinaryError("неизвестный код операции %d по смещению %d"
+                          % (opcode, offset))
+    return mnemonic

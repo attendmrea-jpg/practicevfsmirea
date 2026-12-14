@@ -1,0 +1,163 @@
+{
+  "name": "copy_array",
+  "code": [
+    {
+      "op": "load_const",
+      "value": 11,
+      "dest": 100,
+      "comment": "исходный массив: элемент 0"
+    },
+    {
+      "op": "load_const",
+      "value": 22,
+      "dest": 101,
+      "comment": "исходный массив: элемент 1"
+    },
+    {
+      "op": "load_const",
+      "value": 33,
+      "dest": 102,
+      "comment": "исходный массив: элемент 2"
+    },
+    {
+      "op": "load_const",
+      "value": 44,
+      "dest": 103,
+      "comment": "исходный массив: элемент 3"
+    },
+    {
+      "op": "load_const",
+      "value": 55,
+      "dest": 104,
+      "comment": "исходный массив: элемент 4"
+    },
+    {
+      "op": "load_const",
+      "value": 66,
+      "dest": 105,
+      "comment": "исходный массив: элемент 5"
+    },
+    {
+      "op": "load_const",
+      "value": 77,
+      "dest": 106,
+      "comment": "исходный массив: элемент 6"
+    },
+    {
+      "op": "load_const",
+      "value": 88,
+      "dest": 107,
+      "comment": "исходный массив: элемент 7"
+    },
+    {
+      "op": "load_const",
+      "value": 100,
+      "dest": 10,
+      "comment": "ячейка 10 хранит адрес начала массива"
+    },
+    {
+      "op": "read_mem",
+      "offset": 0,
+      "pointer": 10,
+      "dest": 200,
+      "comment": "копия элемента 0 по адресу 200+0"
+    },
+    {
+      "op": "read_mem",
+      "offset": 1,
+      "pointer": 10,
+      "dest": 201,
+      "comment": "копия элемента 1 по адресу 200+1"
+    },
+    {
+      "op": "read_mem",
+      "offset": 2,
+      "pointer": 10,
+      "dest": 202,
+      "comment": "копия элемента 2 по адресу 200+2"
+    },
+    {
+      "op": "read_mem",
+      "offset": 3,
+      "pointer": 10,
+      "dest": 203,
+      "comment": "копия элемента 3 по адресу 200+3"
+    },
+    {
+      "op": "read_mem",
+      "offset": 4,
+      "pointer": 10,
+      "dest": 204,
+      "comment": "копия элемента 4 по адресу 200+4"
+    },
+    {
+      "op": "read_mem",
+      "offset": 5,
+      "pointer": 10,
+      "dest": 205,
+      "comment": "копия элемента 5 по адресу 200+5"
+    },
+    {
+      "op": "read_mem",
+      "offset": 6,
+      "pointer": 10,
+      "dest": 206,
+      "comment": "копия элемента 6 по адресу 200+6"
+    },
+    {
+      "op": "read_mem",
+      "offset": 7,
+      "pointer": 10,
+      "dest": 207,
+      "comment": "копия элемента 7 по адресу 200+7"
+    },
+    {
+      "op": "write_mem",
+      "source": 200,
+      "dest": 300,
+      "comment": "вторая копия элемента 0"
+    },
+    {
+      "op": "write_mem",
+      "source": 201,
+      "dest": 301,
+      "comment": "вторая копия элемента 1"
+    },
+    {
+      "op": "write_mem",
+      "source": 202,
+      "dest": 302,
+      "comment": "вторая копия элемента 2"
+    },
+    {
+      "op": "write_mem",
+      "source": 203,
+      "dest": 303,
+      "comment": "вторая копия элемента 3"
+    },
+    {
+      "op": "write_mem",
+      "source": 204,
+      "dest": 304,
+      "comment": "вторая копия элемента 4"
+    },
+    {
+      "op": "write_mem",
+      "source": 205,
+      "dest": 305,
+      "comment": "вторая копия элемента 5"
+    },
+    {
+      "op": "write_mem",
+      "source": 206,
+      "dest": 306,
+      "comment": "вторая копия элемента 6"
+    },
+    {
+      "op": "write_mem",
+      "source": 207,
+      "dest": 307,
+      "comment": "вторая копия элемента 7"
+    }
+  ]
+}
