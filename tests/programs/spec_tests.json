@@ -1,0 +1,9 @@
+{
+  "name": "spec_tests",
+  "code": [
+    {"op": "load_const", "value": 85, "dest": 712},
+    {"op": "read_mem", "offset": 27, "dest": 1022, "pointer": 286},
+    {"op": "write_mem", "source": 321, "dest": 628},
+    {"op": "binary_le", "right": 559, "result_ptr": 425, "left": 912}
+  ]
+}
